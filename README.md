@@ -19,6 +19,14 @@ Netback Pocket is the native Android companion to [Netback Desk](https://github.
    - reveal during the reveal window,
    - collect tokens and the refund after clearing.
 
+## Screenshots
+
+| Sign in with Solflare (MWA) | Exit check | Exit report | Sealed bid on devnet |
+|---|---|---|---|
+| ![Sign in with Solflare](docs/screenshots/1-solflare-sign-in.png) | ![Exit check](docs/screenshots/2-exit-check.png) | ![Exit report](docs/screenshots/3-exit-report.png) | ![Sealed bid confirmed](docs/screenshots/4-sealed-bid-confirmed.png) |
+
+Screens 1, 2 and 4 are from a real Android phone with Solflare; screen 3 is from the emulator. They were captured just before the app was renamed from Fair-Exit Pocket, and the old name was replaced in the image with the current one.
+
 ## How Coingecko API is used
 
 The phone never holds a CoinGecko key. The Netback Desk prices tokens server-side with the CoinGecko Pro onchain API (`/onchain/networks/solana/tokens/{mint}/pools`, `/pools/{pool}`, `/ohlcv/minute` and `/ohlcv/hour`, `/trades/range`, `/liquidity_events`, `/tokens/{mint}/info`, `/simple/networks/solana/token_price`, `/trending_pools`). It runs as a scheduled GitHub Actions job that keeps the key in a repository secret. The job publishes the results as static JSON, and the app reads that JSON:
@@ -29,7 +37,7 @@ The phone never holds a CoinGecko key. The Netback Desk prices tokens server-sid
 
 That snapshot acts as the proxy the Seeker rules ask for. Every screen showing CoinGecko-derived numbers carries "Data provided by CoinGecko" linked to coingecko.com.
 
-## How Solana is used
+## How Solana Mobile is used
 
 - **Mobile Wallet Adapter** via `@wallet-ui/react-native-web3js`: Sign in with Solana, then `signAndSendTransaction` for the faucet claim, bid commit, reveal and settlement.
 - **Devnet programs** from Netback Desk: the auction `E9rRvnxncXEwwd1TZFfYyehHrzN4gAxGqkwpBDuheDnu`, the Depth feed `5o62YZXBhizBKaHFKzBtbFdVhZRrqpT2wLUWbwfrE4Kf` (its guard pauses the lot if the pool leaves its band), and the demo pool and faucet `5jEiy6jiQ46J58xA1JM3sE5JrAEKfgpugjMJNTEoHSK6`. [lib/auction.ts](lib/auction.ts) decodes the lot and bid accounts and builds instructions from the program IDL without Anchor.
