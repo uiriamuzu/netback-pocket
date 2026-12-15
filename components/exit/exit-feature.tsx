@@ -8,6 +8,8 @@ import { router } from 'expo-router'
 import { Attribution } from '@/components/attribution'
 import { exitCheck, pct, snapshot, usd, type ExitRow } from '@/lib/exit'
 import { useAppTheme } from '@/components/app-theme'
+import { ScanAddress } from '@/components/exit/scan-address'
+import { seekerGenesisToken } from '@/lib/seeker'
 import { ellipsify } from '@/utils/ellipsify'
 
 const lossColor = (p: number | null) => (p == null ? undefined : p >= 25 ? '#b3261e' : p >= 10 ? '#b26a00' : '#2e7d32')
@@ -17,9 +19,16 @@ export function ExitFeature() {
   const { spacing } = useAppTheme()
   const snap = useQuery({ queryKey: ['snapshot'], queryFn: snapshot, staleTime: 10 * 60_000 })
   const [address, setAddress] = useState('')
+  const me = account?.publicKey?.toBase58()
+  const sgt = useQuery({
+    queryKey: ['sgt', me],
+    queryFn: () => seekerGenesisToken(new PublicKey(me!)),
+    enabled: !!me,
+    staleTime: 60 * 60_000,
+  })
   const check = useMutation({
-    mutationFn: async () => {
-      const owner = new PublicKey((address.trim() || account?.address.toString()) ?? '')
+    mutationFn: async (target?: string) => {
+      const owner = new PublicKey((target ?? address.trim()) || me || '')
       if (!snap.data) throw Error('Snapshot not loaded yet')
       return exitCheck(owner, snap.data)
     },
@@ -35,6 +44,11 @@ export function ExitFeature() {
       <Card mode="outlined">
         <Card.Title title="What would dumping your bag return?" subtitle="Mainnet holdings · read-only" />
         <Card.Content style={{ gap: spacing.sm }}>
+          {sgt.data && (
+            <Chip icon="check-decagram" compact style={{ alignSelf: 'flex-start' }}>
+              Seeker Genesis Token verified on this wallet
+            </Chip>
+          )}
           <Text variant="bodyMedium">
             Netback quotes the exact amount you hold through Jupiter&apos;s best route and compares it with the
             CoinGecko reference price the Netback Desk publishes. The gap is what a full exit costs you right now.
@@ -49,7 +63,13 @@ export function ExitFeature() {
             autoCapitalize="none"
             autoCorrect={false}
           />
-          <Button mode="contained" onPress={() => check.mutate()} disabled={check.isPending || !snap.data}>
+          <ScanAddress
+            onAddress={(a) => {
+              setAddress(a)
+              check.mutate(a)
+            }}
+          />
+          <Button mode="contained" onPress={() => check.mutate(undefined)} disabled={check.isPending || !snap.data}>
             {check.isPending ? 'Quoting every holding…' : address ? 'Check this wallet' : 'Check my connected wallet'}
           </Button>
           {check.isError && <Text style={{ color: '#b3261e' }}>{check.error.message}</Text>}

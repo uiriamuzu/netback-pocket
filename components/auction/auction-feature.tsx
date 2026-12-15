@@ -28,6 +28,7 @@ import {
 } from '@/lib/auction'
 import { explorer } from '@/lib/config'
 import { liveLot } from '@/lib/exit'
+import { revealRemindersScheduled, scheduleRevealReminders } from '@/lib/notify'
 
 interface Backup {
   version: 1
@@ -132,7 +133,25 @@ export function AuctionFeature() {
         salt: Buffer.from(salt).toString('hex'),
       }
       await AsyncStorage.setItem(key, JSON.stringify(backup))
-      return send('Sealed bid', [commitBid(me!, s.lotKey, s.lot, commitment(p, q, salt, me!), deposit)])
+      const sig = await send('Sealed bid', [commitBid(me!, s.lotKey, s.lot, commitment(p, q, salt, me!), deposit)])
+      // A phone reminder for the reveal; a refused permission must not fail the bid.
+      await scheduleRevealReminders(s.live.lot, Number(s.lot.commitEndTs), Number(s.lot.revealEndTs)).catch(() => 0)
+      void client.invalidateQueries({ queryKey: ['reveal-reminder'] })
+      return sig
+    },
+  })
+  const reminder = useQuery({
+    queryKey: ['reveal-reminder', state.data?.live.lot],
+    queryFn: () => revealRemindersScheduled(state.data!.live.lot),
+    enabled: !!state.data?.bid,
+  })
+  const remind = useMutation({
+    mutationFn: async () => {
+      const s = state.data!
+      const n = await scheduleRevealReminders(s.live.lot, Number(s.lot.commitEndTs), Number(s.lot.revealEndTs))
+      if (n === 0) throw Error('Reminders need notification permission, and a reveal window still ahead.')
+      await reminder.refetch()
+      return n
     },
   })
   const reveal = useMutation({
@@ -149,7 +168,7 @@ export function AuctionFeature() {
     mutationFn: async () => send('Settle', settleBid(me!, state.data!.lotKey, state.data!.lot)),
   })
   const busy = claim.isPending || commit.isPending || reveal.isPending || settle.isPending
-  const error = [claim, commit, reveal, settle].find((m) => m.isError)?.error
+  const error = [claim, commit, reveal, settle, remind].find((m) => m.isError)?.error
 
   if (state.isLoading) return <ActivityIndicator style={{ marginTop: 48 }} />
   if (state.isError || !state.data)
@@ -263,6 +282,22 @@ export function AuctionFeature() {
             ) : (
               <Text>Commitments are closed.</Text>
             )}
+            {s.bid &&
+              !s.bid.revealed &&
+              s.backup &&
+              s.now < s.lot.revealEndTs &&
+              (reminder.data ? (
+                <Text variant="bodySmall">This phone will remind you when the reveal window opens.</Text>
+              ) : (
+                <Button
+                  mode="outlined"
+                  icon="bell-ring-outline"
+                  disabled={remind.isPending}
+                  onPress={() => remind.mutate()}
+                >
+                  Remind me to reveal
+                </Button>
+              ))}
             <Divider />
             <Text variant="titleSmall">3 · Reveal, then settle</Text>
             {s.bid?.revealed ? (

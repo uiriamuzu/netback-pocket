@@ -7,17 +7,25 @@ Demo video: https://vimeo.com/1255404039
 Netback Pocket is the native Android companion to [Netback Desk](https://github.com/uiriamuzu/netback-desk). It is built from the official Solana Mobile template (`npx solana-mobile@latest create --template expo-web3js-paper`) with Expo and React Native, and uses Mobile Wallet Adapter for sign-in and for every transaction.
 
 - **APK:** see the [latest release](https://github.com/uiriamuzu/netback-pocket/releases/latest)
+- **dApp Store:** [publishing readiness and owner steps](docs/DAPP_STORE.md)
 - **Data source:** the Netback Desk snapshot at https://uiriamuzu.github.io/netback-desk/, refreshed every six hours
 
 ## What it does
 
 1. **Exit check (mainnet, read-only).** Connect a wallet with Mobile Wallet Adapter, or type any address. The app reads the wallet's fungible SPL and Token-2022 balances on mainnet. It asks Jupiter for the best route that sells each **exact** balance into USDC, and compares the result with the token's CoinGecko reference price from the desk. The gap is what a full exit costs right now. Tokens the desk has not priced still get the Jupiter quote, labelled as such.
-2. **Snapshot and exit reports.** The 15 long-tail tokens the desk prices, ranked by what a $100k sale loses. Each report shows the best executable route at $1k to $1M, how much of it audited pools explain, and a sell plan comparing a dump, 4/12/24 sales over 24 hours (with price risk), and the auction.
+2. **Snapshot and exit reports.** The long-tail tokens the desk prices, ranked by what a $100k sale loses. Each report shows the best executable route at $1k to $1M, how much of it audited pools explain, and a sell plan comparing a dump, 4/12/24 sales over 24 hours (with price risk), and the auction.
 3. **Live sealed-bid auction (devnet).** Join the desk's public lot from the phone. Each step is a transaction signed through Mobile Wallet Adapter:
    - claim 100 test USDC once from the demo faucet,
    - commit a sealed bid: only `sha256(price ‖ qty ‖ salt ‖ bidder)` goes onchain, and the salt is stored on the phone,
    - reveal during the reveal window,
    - collect tokens and the refund after clearing.
+
+4. **Phone-only features.**
+   - **Scan a wallet QR code** with the camera (`expo-camera`) to run the exit check on any wallet: a plain address or a `solana:` payment link.
+   - **Reveal reminders** (`expo-notifications`). After a sealed bid is committed, the phone schedules a local notification for when the reveal window opens, and a last call an hour before it closes. An unrevealed bid can't fill, and the reveal salt exists only on this phone, so the reminder comes from the phone too. No server and no push token are involved. A "Remind me to reveal" button covers bids made before this feature existed.
+5. **Seeker-specific.**
+   - **Seeker Genesis Token badge.** When the connected wallet holds a Seeker Genesis Token, the exit check shows "Seeker Genesis Token verified". The check is Solana Mobile's reference check: a Token-2022 mint whose mint authority is `GT2zuHVaZQYZSyQMgJPLzvkmyztfyXg2NJunqFp4p3A4`, with a metadata pointer and token group membership both pointing to `GT22s89nU4iWFkNXj1Bw6uYhJJWDRPpShHt4Bk8f99Te` ([lib/seeker.ts](lib/seeker.ts); `npm exec tsx scripts/check-seeker.ts <wallet>` runs it against mainnet). The badge only displays and grants nothing, so the check runs in the app rather than behind a server-side sign-in.
+   - **SKR** (`SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3`) is on the desk's watchlist. A Seeker holder's SKR gets the full CoinGecko-backed exit report, not just a Jupiter quote.
 
 ## Screenshots
 
