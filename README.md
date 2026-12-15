@@ -1,11 +1,11 @@
-# Fair-Exit Pocket
+# Netback Pocket
 
 **Check what dumping your Solana bag would really return, then bid in a sealed exit auction, from your Seeker.**
 
-Fair-Exit Pocket is the native Android companion to [Fair-Exit Desk](https://github.com/uiriamuzu/fair-exit-desk). It is built from the official Solana Mobile template (`npx solana-mobile@latest create --template expo-web3js-paper`) with Expo and React Native, and uses Mobile Wallet Adapter for sign-in and for every transaction.
+Netback Pocket is the native Android companion to [Netback Desk](https://github.com/uiriamuzu/netback-desk). It is built from the official Solana Mobile template (`npx solana-mobile@latest create --template expo-web3js-paper`) with Expo and React Native, and uses Mobile Wallet Adapter for sign-in and for every transaction.
 
-- **APK:** see the [latest release](https://github.com/uiriamuzu/fair-exit-pocket/releases/latest)
-- **Data source:** the Fair-Exit Desk snapshot at https://uiriamuzu.github.io/fair-exit-desk/, refreshed every six hours
+- **APK:** see the [latest release](https://github.com/uiriamuzu/netback-pocket/releases/latest)
+- **Data source:** the Netback Desk snapshot at https://uiriamuzu.github.io/netback-desk/, refreshed every six hours
 
 ## What it does
 
@@ -19,7 +19,7 @@ Fair-Exit Pocket is the native Android companion to [Fair-Exit Desk](https://git
 
 ## How Coingecko API is used
 
-The phone never holds a CoinGecko key. The Fair-Exit Desk prices tokens server-side with the CoinGecko Pro onchain API (`/onchain/networks/solana/tokens/{mint}/pools`, `/pools/{pool}`, `/ohlcv/minute` and `/ohlcv/hour`, `/trades/range`, `/liquidity_events`, `/tokens/{mint}/info`, `/simple/networks/solana/token_price`, `/trending_pools`). It runs as a scheduled GitHub Actions job that keeps the key in a repository secret. The job publishes the results as static JSON, and the app reads that JSON:
+The phone never holds a CoinGecko key. The Netback Desk prices tokens server-side with the CoinGecko Pro onchain API (`/onchain/networks/solana/tokens/{mint}/pools`, `/pools/{pool}`, `/ohlcv/minute` and `/ohlcv/hour`, `/trades/range`, `/liquidity_events`, `/tokens/{mint}/info`, `/simple/networks/solana/token_price`, `/trending_pools`). It runs as a scheduled GitHub Actions job that keeps the key in a repository secret. The job publishes the results as static JSON, and the app reads that JSON:
 
 - `reports/index.json`: the snapshot list (what $100k and $1M sales lose)
 - `reports/<mint>.json`: each token's reference price, depth curve, sell plan and pool audit
@@ -30,7 +30,7 @@ That snapshot acts as the proxy the Seeker rules ask for. Every screen showing C
 ## How Solana is used
 
 - **Mobile Wallet Adapter** via `@wallet-ui/react-native-web3js`: Sign in with Solana, then `signAndSendTransaction` for the faucet claim, bid commit, reveal and settlement.
-- **Devnet programs** from Fair-Exit Desk: the auction `E9rRvnxncXEwwd1TZFfYyehHrzN4gAxGqkwpBDuheDnu`, the Depth feed `5o62YZXBhizBKaHFKzBtbFdVhZRrqpT2wLUWbwfrE4Kf` (its guard pauses the lot if the pool leaves its band), and the demo pool and faucet `5jEiy6jiQ46J58xA1JM3sE5JrAEKfgpugjMJNTEoHSK6`. [lib/auction.ts](lib/auction.ts) decodes the lot and bid accounts and builds instructions from the program IDL without Anchor.
+- **Devnet programs** from Netback Desk: the auction `E9rRvnxncXEwwd1TZFfYyehHrzN4gAxGqkwpBDuheDnu`, the Depth feed `5o62YZXBhizBKaHFKzBtbFdVhZRrqpT2wLUWbwfrE4Kf` (its guard pauses the lot if the pool leaves its band), and the demo pool and faucet `5jEiy6jiQ46J58xA1JM3sE5JrAEKfgpugjMJNTEoHSK6`. [lib/auction.ts](lib/auction.ts) decodes the lot and bid accounts and builds instructions from the program IDL without Anchor.
 - **Mainnet reads:** `getParsedTokenAccountsByOwner` for holdings, and Jupiter quotes for exact amounts.
 
 ## Run it
@@ -38,8 +38,8 @@ That snapshot acts as the proxy the Seeker rules ask for. Every screen showing C
 Requires Node 20.19+, a JDK 17+ (Android Studio's bundled one works) and the Android SDK. These commands work the same in bash, zsh, PowerShell and cmd:
 
 ```sh
-git clone https://github.com/uiriamuzu/fair-exit-pocket.git
-cd fair-exit-pocket
+git clone https://github.com/uiriamuzu/netback-pocket.git
+cd netback-pocket
 npm install
 npx solana-mobile@latest device install fakewallet   # a Mobile Wallet Adapter test wallet, for emulators
 npm run android                                      # build, install and start on a device or emulator

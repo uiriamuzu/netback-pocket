@@ -1,5 +1,5 @@
 {
-  "name": "fair-exit-pocket",
+  "name": "netback-pocket",
   "scripts": {
     "android": "expo run:android",
     "android:build": "expo prebuild -p android",
@@ -17,7 +17,7 @@
     "check:lib": "npx tsx scripts/check-lib.ts",
     "check:devnet": "npx tsx scripts/check-devnet.ts"
   },
-  "displayName": "Fair-Exit Pocket",
+  "displayName": "Netback Pocket",
   "description": "Seeker app: what dumping your Solana bag really returns, and a sealed-bid exit auction signed with Mobile Wallet Adapter.",
   "usecase": "Mobile",
   "keywords": [

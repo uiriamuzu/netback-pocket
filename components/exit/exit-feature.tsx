@@ -36,8 +36,8 @@ export function ExitFeature() {
         <Card.Title title="What would dumping your bag return?" subtitle="Mainnet holdings · read-only" />
         <Card.Content style={{ gap: spacing.sm }}>
           <Text variant="bodyMedium">
-            Fair-Exit quotes the exact amount you hold through Jupiter&apos;s best route and compares it with the
-            CoinGecko reference price the Fair-Exit Desk publishes. The gap is what a full exit costs you right now.
+            Netback quotes the exact amount you hold through Jupiter&apos;s best route and compares it with the
+            CoinGecko reference price the Netback Desk publishes. The gap is what a full exit costs you right now.
           </Text>
           <TextInput
             mode="outlined"

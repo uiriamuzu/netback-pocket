@@ -1,5 +1,5 @@
-// Fair-Exit auction (devnet): account decoding and instruction building without Anchor.
-// Layouts and discriminators come from the program IDL in the fair-exit-desk repository.
+// Netback auction (devnet): account decoding and instruction building without Anchor.
+// Layouts and discriminators come from the program IDL in the netback-desk repository.
 import { PublicKey, SystemProgram, TransactionInstruction } from '@solana/web3.js'
 import { ASSOCIATED_TOKEN_PROGRAM_ID, TOKEN_PROGRAM_ID, getAssociatedTokenAddressSync } from '@solana/spl-token'
 import { createAssociatedTokenAccountIdempotentInstruction } from '@solana/spl-token'
@@ -59,7 +59,7 @@ const same = (a: Uint8Array, b: number[]) => b.every((x, i) => a[i] === x)
 
 export function decodeLot(raw: ArrayLike<number>) {
   const data = Uint8Array.from(raw)
-  if (!same(data, DISC.lot)) throw Error('Not a Fair-Exit lot account')
+  if (!same(data, DISC.lot)) throw Error('Not a Netback lot account')
   const r = new Reader(data)
   const lot = {
     seller: r.key(),
@@ -90,7 +90,7 @@ export type Lot = ReturnType<typeof decodeLot>
 
 export function decodeBid(raw: ArrayLike<number>) {
   const data = Uint8Array.from(raw)
-  if (!same(data, DISC.bid)) throw Error('Not a Fair-Exit bid account')
+  if (!same(data, DISC.bid)) throw Error('Not a Netback bid account')
   const r = new Reader(data)
   return {
     lot: r.key(),

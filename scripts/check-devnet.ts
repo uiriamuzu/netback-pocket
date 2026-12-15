@@ -18,7 +18,7 @@ import { DEVNET_RPC } from '../lib/config'
 
 const connection = new Connection(process.env.DEVNET_RPC_URL || DEVNET_RPC, 'confirmed')
 const funder = Keypair.fromSecretKey(Uint8Array.from(JSON.parse(readFileSync(process.argv[2], 'utf8'))))
-const live = JSON.parse(readFileSync(process.argv[3] ?? '../fair-exit-desk/apps/web/live.json', 'utf8'))
+const live = JSON.parse(readFileSync(process.argv[3] ?? '../netback-desk/apps/web/live.json', 'utf8'))
 const lotKey = new PublicKey(live.lot)
 
 async function send(payer: Keypair, ixs: TransactionInstruction[], signers: Keypair[] = [payer]) {

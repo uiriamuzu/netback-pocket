@@ -1,7 +1,7 @@
 // Public endpoints only: the app never holds a CoinGecko key. CoinGecko data reaches
-// the phone through reports that the Fair-Exit Desk prices server-side (a scheduled
+// the phone through reports that the Netback Desk prices server-side (a scheduled
 // GitHub Actions job holding the key as a secret) and publishes as static JSON.
-export const DESK_URL = 'https://uiriamuzu.github.io/fair-exit-desk'
+export const DESK_URL = 'https://uiriamuzu.github.io/netback-desk'
 export const MAINNET_RPC = 'https://api.mainnet-beta.solana.com'
 export const DEVNET_RPC = 'https://api.devnet.solana.com'
 export const JUPITER_QUOTE = 'https://api.jup.ag/swap/v1/quote'

@@ -3,8 +3,8 @@ import { Cluster } from '@/components/cluster/cluster'
 import { ClusterNetwork } from '@/components/cluster/cluster-network'
 
 export class AppConfig {
-  static name = 'Fair-Exit Pocket'
-  static uri = 'https://uiriamuzu.github.io/fair-exit-desk'
+  static name = 'Netback Pocket'
+  static uri = 'https://uiriamuzu.github.io/netback-desk'
   static clusters: Cluster[] = [
     {
       id: 'solana:devnet',
