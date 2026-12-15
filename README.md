@@ -2,6 +2,8 @@
 
 **Check what dumping your Solana bag would really return, then bid in a sealed exit auction, from your Seeker.**
 
+Demo video: https://vimeo.com/1255404039
+
 Netback Pocket is the native Android companion to [Netback Desk](https://github.com/uiriamuzu/netback-desk). It is built from the official Solana Mobile template (`npx solana-mobile@latest create --template expo-web3js-paper`) with Expo and React Native, and uses Mobile Wallet Adapter for sign-in and for every transaction.
 
 - **APK:** see the [latest release](https://github.com/uiriamuzu/netback-pocket/releases/latest)
