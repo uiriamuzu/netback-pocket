@@ -1,6 +1,6 @@
 # Superteam submission answers (Seeker track)
 
-Ready to paste. Links: APK https://github.com/uiriamuzu/netback-pocket/releases/latest · source https://github.com/uiriamuzu/netback-pocket · companion desk https://uiriamuzu.github.io/netback-desk/
+Ready to paste. Links: demo video https://vimeo.com/1255404039 · APK https://github.com/uiriamuzu/netback-pocket/releases/latest · source https://github.com/uiriamuzu/netback-pocket · companion desk https://uiriamuzu.github.io/netback-desk/
 
 ## Project name and one-line pitch
 
